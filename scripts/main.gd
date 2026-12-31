@@ -50,6 +50,13 @@ func _build_environment() -> void:
     world_env.environment = env
     add_child(world_env)
 
+    var sunlight := DirectionalLight3D.new()
+    sunlight.name = "Sunlight"
+    sunlight.rotation_degrees = Vector3(-48, -32, 0)
+    sunlight.light_energy = 1.25
+    sunlight.shadow_enabled = true
+    add_child(sunlight)
+
     _box("Ground", Vector3(0, -0.7, 0), Vector3(150, 1, 150), Color(0.32, 0.52, 0.31), true)
     # A compact crossroad layout with a loop road.
     _box("Main road", Vector3(0, -0.12, 0), Vector3(13, 0.2, 112), Color(0.16, 0.18, 0.20), false)
