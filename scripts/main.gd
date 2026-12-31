@@ -185,8 +185,6 @@ func _make_hold_button(parent: Control, caption: String, offset: Vector2, key: S
     button.anchor_top = 1.0
     button.anchor_bottom = 1.0
     button.position = Vector2(offset.x, offset.y)
-    if offset.x < 0:
-        button.position.x += offset.x
     button.add_theme_font_size_override("font_size", 17)
     button.add_theme_color_override("font_color", Color.WHITE)
     button.add_theme_stylebox_override("normal", _button_style(Color("#263746")))
