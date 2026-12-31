@@ -16,12 +16,13 @@ var speed := 0.0
 
 func _physics_process(delta: float) -> void:
     var forward := -global_transform.basis.z
-    if throttle_input > 0.0:
+
+    if brake_input:
+        speed = move_toward(speed, 0.0, brake_strength * delta)
+    elif throttle_input > 0.0:
         speed = move_toward(speed, max_speed, acceleration * throttle_input * delta)
     elif throttle_input < 0.0:
         speed = move_toward(speed, -reverse_speed, reverse_acceleration * -throttle_input * delta)
-    elif brake_input:
-        speed = move_toward(speed, 0.0, brake_strength * delta)
     else:
         speed = move_toward(speed, 0.0, friction * delta)
 
@@ -29,9 +30,15 @@ func _physics_process(delta: float) -> void:
     if absf(speed) > 0.15:
         rotate_y(-steering_input * steering_speed * steer_factor * signf(speed) * delta)
 
+    forward = -global_transform.basis.z
     velocity.x = forward.x * speed
     velocity.z = forward.z * speed
-    velocity.y -= 24.0 * delta
+
+    if is_on_floor():
+        velocity.y = 0.0
+    else:
+        velocity.y -= 24.0 * delta
+
     move_and_slide()
 
 func set_drive(throttle: float, steering: float, braking: bool) -> void:
