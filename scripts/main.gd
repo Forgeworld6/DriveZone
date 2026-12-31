@@ -50,7 +50,7 @@ func _build_environment() -> void:
     world_env.environment = env
     add_child(world_env)
 
-    _box("Ground", Vector3(0, -0.7, 0), Vector3(150, 1, 150), Color(0.32, 0.52, 0.31), false)
+    _box("Ground", Vector3(0, -0.7, 0), Vector3(150, 1, 150), Color(0.32, 0.52, 0.31), true)
     # A compact crossroad layout with a loop road.
     _box("Main road", Vector3(0, -0.12, 0), Vector3(13, 0.2, 112), Color(0.16, 0.18, 0.20), false)
     _box("Cross road", Vector3(0, -0.10, 0), Vector3(112, 0.2, 13), Color(0.16, 0.18, 0.20), false)
@@ -88,6 +88,7 @@ func _add_trees() -> void:
     for p in spots:
         var trunk := _cylinder("Tree trunk", p + Vector3(0, 1.2, 0), 0.35, 2.4, Color("#76543b"))
         var crown := _sphere("Tree crown", p + Vector3(0, 3.1, 0), 1.8, Color("#4d8050"))
+        add_child(trunk)
         trunk.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
         crown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
@@ -97,10 +98,8 @@ func _build_car() -> void:
     car.position = Vector3(0, 0.9, 26)
     car.floor_snap_length = 0.4
     add_child(car)
-    var body := _box("Car body", Vector3(0, 0.65, 0), Vector3(2.1, 0.75, 4.0), Color("#e5e9ed"), false)
-    car.add_child(body)
-    var cabin := _box("Car cabin", Vector3(0, 1.28, 0.15), Vector3(1.55, 0.65, 1.9), Color("#6c899b"), false)
-    car.add_child(cabin)
+    var body := _box("Car body", Vector3(0, 0.65, 0), Vector3(2.1, 0.75, 4.0), Color("#e5e9ed"), false, car)
+    var cabin := _box("Car cabin", Vector3(0, 1.28, 0.15), Vector3(1.55, 0.65, 1.9), Color("#6c899b"), false, car)
     for x in [-1.05, 1.05]:
         for z in [-1.25, 1.25]:
             var wheel := _cylinder("Wheel", Vector3(x, 0.35, z), 0.42, 0.25, Color("#202326"))
@@ -214,7 +213,7 @@ func _set_message(value: String) -> void:
     if mission_label:
         mission_label.text = value
 
-func _box(label: String, pos: Vector3, size: Vector3, color: Color, solid: bool) -> MeshInstance3D:
+func _box(label: String, pos: Vector3, size: Vector3, color: Color, solid: bool, parent: Node = null) -> MeshInstance3D:
     var node := MeshInstance3D.new()
     node.name = label
     var mesh := BoxMesh.new()
@@ -222,10 +221,11 @@ func _box(label: String, pos: Vector3, size: Vector3, color: Color, solid: bool)
     node.mesh = mesh
     node.position = pos
     node.material_override = _material(color)
-    add_child(node)
+    var target: Node = parent if parent != null else self
+    target.add_child(node)
     if solid:
         var body := StaticBody3D.new()
-        add_child(body)
+        target.add_child(body)
         var collision := CollisionShape3D.new()
         var shape := BoxShape3D.new()
         shape.size = size
