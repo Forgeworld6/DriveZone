@@ -26,11 +26,13 @@ func _physics_process(_delta: float) -> void:
         throttle -= 1.0
     var steering := 0.0
     if touch_state.left or Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
-        steering += 1.0
-    if touch_state.right or Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
         steering -= 1.0
+    if touch_state.right or Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+        steering += 1.0
     var braking: bool = bool(touch_state["brake"]) or Input.is_key_pressed(KEY_SPACE)
     car.set_drive(throttle, steering, braking)
+    if Input.is_key_just_pressed(KEY_R):
+        _reset_car()
     if speed_label:
         speed_label.text = "%03d km/h" % int(absf(car.speed) * 3.6)
     _check_checkpoint()
@@ -180,6 +182,7 @@ func _build_hud() -> void:
     _make_hold_button(root, "BRAKE", Vector2(-190, -105), "brake", Vector2(82, 72))
     _make_hold_button(root, "GO", Vector2(-98, -105), "accelerate", Vector2(82, 72))
     _make_hold_button(root, "REV", Vector2(-190, -190), "reverse", Vector2(82, 62))
+    _make_action_button(root, "RESET", Vector2(-98, -190), Vector2(82, 62), _reset_car)
 
 func _make_hold_button(parent: Control, caption: String, offset: Vector2, key: String, size: Vector2) -> void:
     var button := Button.new()
@@ -197,6 +200,31 @@ func _make_hold_button(parent: Control, caption: String, offset: Vector2, key: S
     button.button_down.connect(func(): touch_state[key] = true)
     button.button_up.connect(func(): touch_state[key] = false)
     parent.add_child(button)
+
+func _make_action_button(parent: Control, caption: String, offset: Vector2, size: Vector2, action: Callable) -> void:
+    var button := Button.new()
+    button.text = caption
+    button.size = size
+    button.anchor_left = 1.0
+    button.anchor_right = 1.0
+    button.anchor_top = 1.0
+    button.anchor_bottom = 1.0
+    button.position = offset
+    button.add_theme_font_size_override("font_size", 15)
+    button.add_theme_color_override("font_color", Color.WHITE)
+    button.add_theme_stylebox_override("normal", _button_style(Color("#4a3540")))
+    button.add_theme_stylebox_override("pressed", _button_style(Color("#a34a58")))
+    button.pressed.connect(action)
+    parent.add_child(button)
+
+func _reset_car() -> void:
+    if car == null:
+        return
+    car.global_position = Vector3(0, -0.15, 26)
+    car.rotation = Vector3.ZERO
+    car.velocity = Vector3.ZERO
+    car.speed = 0.0
+    _set_message("Car reset. Reach the blue checkpoint.")
 
 func _button_style(color: Color) -> StyleBoxFlat:
     var style := StyleBoxFlat.new()
