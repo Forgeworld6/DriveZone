@@ -1,7 +1,5 @@
 extends Node3D
 
-const CAR_SCRIPT = preload("res://scripts/car_controller.gd")
-
 var car: DriveZoneCar
 var camera: Camera3D
 var speed_label: Label
@@ -105,8 +103,8 @@ func _build_car() -> void:
     car.position = Vector3(0, 0.9, 26)
     car.floor_snap_length = 0.4
     add_child(car)
-    var body := _box("Car body", Vector3(0, 0.65, 0), Vector3(2.1, 0.75, 4.0), Color("#e5e9ed"), false, car)
-    var cabin := _box("Car cabin", Vector3(0, 1.28, 0.15), Vector3(1.55, 0.65, 1.9), Color("#6c899b"), false, car)
+    _box("Car body", Vector3(0, 0.65, 0), Vector3(2.1, 0.75, 4.0), Color("#e5e9ed"), false, car)
+    _box("Car cabin", Vector3(0, 1.28, 0.15), Vector3(1.55, 0.65, 1.9), Color("#6c899b"), false, car)
     for x in [-1.05, 1.05]:
         for z in [-1.25, 1.25]:
             var wheel := _cylinder("Wheel", Vector3(x, 0.35, z), 0.42, 0.25, Color("#202326"))
