@@ -100,7 +100,7 @@ func _add_trees() -> void:
 func _build_car() -> void:
     car = DriveZoneCar.new()
     car.name = "PlayerCar"
-    car.position = Vector3(0, 0.9, 26)
+    car.position = Vector3(0, -0.15, 26)
     car.floor_snap_length = 0.4
     add_child(car)
     _box("Car body", Vector3(0, 0.65, 0), Vector3(2.1, 0.75, 4.0), Color("#e5e9ed"), false, car)
