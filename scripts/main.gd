@@ -31,7 +31,7 @@ func _physics_process(_delta: float) -> void:
         steering += 1.0
     if touch_state.right or Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
         steering -= 1.0
-    var braking := touch_state.brake or Input.is_key_pressed(KEY_SPACE)
+    var braking: bool = bool(touch_state["brake"]) or Input.is_key_pressed(KEY_SPACE)
     car.set_drive(throttle, steering, braking)
     if speed_label:
         speed_label.text = "%03d km/h" % int(absf(car.speed) * 3.6)
