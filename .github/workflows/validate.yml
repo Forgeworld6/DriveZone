@@ -79,6 +79,15 @@ jobs:
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
+          cat >> export_presets.cfg <<EOF
+          keystore/debug = "$HOME/.android/debug.keystore"
+          keystore/debug_user = "androiddebugkey"
+          keystore/debug_password = "android"
+          version/code = 1
+          version/name = "0.1"
+          package/name = "Drive Zone"
+          EOF
+          tail -n 12 export_presets.cfg
 
       - name: Export Android debug APK
         run: |
