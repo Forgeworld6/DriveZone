@@ -6,6 +6,7 @@ var speed_label: Label
 var mission_label: Label
 var touch_state := {"left": false, "right": false, "accelerate": false, "brake": false, "reverse": false}
 var checkpoint_index := 0
+var reset_key_was_pressed := false
 var checkpoints: Array[Vector3] = []
 
 func _ready() -> void:
@@ -31,8 +32,10 @@ func _physics_process(_delta: float) -> void:
         steering += 1.0
     var braking: bool = bool(touch_state["brake"]) or Input.is_key_pressed(KEY_SPACE)
     car.set_drive(throttle, steering, braking)
-    if Input.is_key_just_pressed(KEY_R):
+    var reset_key_pressed := Input.is_key_pressed(KEY_R)
+    if reset_key_pressed and not reset_key_was_pressed:
         _reset_car()
+    reset_key_was_pressed = reset_key_pressed
     if speed_label:
         speed_label.text = "%03d km/h" % int(absf(car.speed) * 3.6)
     _check_checkpoint()
