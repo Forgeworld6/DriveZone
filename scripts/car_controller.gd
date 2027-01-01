@@ -15,7 +15,7 @@ var brake_input := false
 var speed := 0.0
 
 func _physics_process(delta: float) -> void:
-    var forward := -global_transform.basis.z
+    var forward: Vector3 = -global_transform.basis.z
 
     if brake_input:
         speed = move_toward(speed, 0.0, brake_strength * delta)
@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
     else:
         speed = move_toward(speed, 0.0, friction * delta)
 
-    var steer_factor := clamp(absf(speed) / 7.0, 0.0, 1.0)
+    var steer_factor: float = clampf(absf(speed) / 7.0, 0.0, 1.0)
     if absf(speed) > 0.15:
         rotate_y(-steering_input * steering_speed * steer_factor * signf(speed) * delta)
 
