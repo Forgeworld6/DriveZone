@@ -83,6 +83,9 @@ jobs:
           keystore/debug = "$HOME/.android/debug.keystore"
           keystore/debug_user = "androiddebugkey"
           keystore/debug_password = "android"
+          keystore/release = ""
+          keystore/release_user = ""
+          keystore/release_password = ""
           version/code = 1
           version/name = "0.1"
           package/name = "Drive Zone"
